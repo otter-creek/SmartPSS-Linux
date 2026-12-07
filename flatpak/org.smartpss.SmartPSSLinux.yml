@@ -1,0 +1,35 @@
+app-id: org.smartpss.SmartPSSLinux
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: smartpss-linux
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  build-args:
+    - --share=network
+  env:
+    CARGO_HOME: /run/build/smartpss-linux/cargo
+
+modules:
+  - name: smartpss-linux
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --manifest-path crates/smartpss-linux/Cargo.toml
+      - install -Dm755 crates/smartpss-linux/target/release/smartpss-linux /app/bin/smartpss-linux
+      - install -Dm644 data/org.smartpss.SmartPSSLinux.desktop /app/share/applications/org.smartpss.SmartPSSLinux.desktop
+      - install -Dm644 data/org.smartpss.SmartPSSLinux.metainfo.xml /app/share/metainfo/org.smartpss.SmartPSSLinux.metainfo.xml
+      - install -Dm644 data/org.smartpss.SmartPSSLinux.svg /app/share/icons/hicolor/scalable/apps/org.smartpss.SmartPSSLinux.svg
+    sources:
+      - type: dir
+        path: ..

@@ -1,0 +1,10 @@
+# Example configuration for SmartPSS-Linux / smartpss-probe
+# Copy to `config.toml` (ignored by git) or export the matching environment variables.
+# Passwords should never be committed; use NVR_PASSWORD or the system keyring in the GUI.
+
+[nvr]
+host = "192.168.1.100"
+http_port = 80
+rtsp_port = 554
+username = "admin"
+# password_env = "NVR_PASSWORD"

@@ -1,0 +1,29 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# Flatpak build outputs
+.flatpak-builder/
+build-dir/
+repo/
+*.flatpak
+
+# Local configuration, credentials, and environment files
+.env
+.env.*
+!.env.example
+config.toml
+profile.json
+*.local.toml
+
+# Logs, databases, and media captures
+*.log
+*.db
+*.sqlite
+*.dav
+*.dav.part
+*.mp4
+*.jpg
+*.jpeg
+*.png
+!data/*.png

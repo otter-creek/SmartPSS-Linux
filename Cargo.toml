@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "crates/nvr-proto",
+    "crates/smartpss-probe",
+]
+exclude = [
+    "crates/nvr-media",
+    "crates/smartpss-linux",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"

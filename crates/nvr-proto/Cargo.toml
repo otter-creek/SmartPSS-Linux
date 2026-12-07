@@ -1,0 +1,23 @@
+[package]
+name = "nvr-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust Dahua NVR HTTP CGI and RTSP protocol client for SmartPSS-Linux"
+
+[dependencies]
+bytes = "1.12"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+http = "1.5"
+httparse = "1.10"
+percent-encoding = "2.3"
+rand = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+socket2 = { version = "0.6", features = ["all"] }
+thiserror = "2.0"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "time", "io-util", "fs", "process", "sync"] }
+tracing = "0.1"
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query", "json"] }

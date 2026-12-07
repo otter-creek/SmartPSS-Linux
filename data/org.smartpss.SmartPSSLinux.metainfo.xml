@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.smartpss.SmartPSSLinux</id>
+  <name>SmartPSS-Linux</name>
+  <summary>Native Linux client for Dahua NVRs</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      SmartPSS-Linux is a native Rust, GTK4, and GStreamer desktop client for Dahua NVRs.
+      It provides an 8-camera hardware-accelerated live video wall (sub-stream), single-camera
+      HD main-stream focus view, per-camera recording timelines with click-to-seek playback,
+      lossless MP4 clip snipping/export, and one-click access to the NVR Web UI.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.smartpss.SmartPSSLinux.desktop</launchable>
+  <releases>
+    <release version="0.2.0" date="2026-12-07">
+      <description>
+        <ul>
+          <li>First public GitHub release</li>
+          <li>Added NVR_HOST, NVR_HTTP_PORT, NVR_RTSP_PORT, and NVR_USER environment variable support to smartpss-probe</li>
+          <li>Added config.example.toml template and MIT LICENSE</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.3" date="2026-11-27">
+      <description>
+        <ul>
+          <li>Replaced deprecated gtk4::CssProvider::load_from_data with load_from_string</li>
+          <li>Removed unused picture field warning in PlaybackView</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.2" date="2026-11-27">
+      <description>
+        <ul>
+          <li>Added --disable-rofiles-fuse to build-flatpak.sh to avoid bwrap/rofiles FUSE permission errors</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-11-27">
+      <description>
+        <ul>
+          <li>Fixed SIGABRT crash on Connect caused by GStreamer queue leaky property type</li>
+          <li>Attached audio pipeline branch dynamically for video-only cameras</li>
+          <li>Fixed RTSP timeline playback 404 Not Found with timestamp clamping and automatic URL fallback</li>
+          <li>Added formatted User Manual (Markdown and PDF)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-11-24"/>
+  </releases>
+</component>

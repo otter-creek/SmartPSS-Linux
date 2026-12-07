@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SmartPSS-Linux
+Comment=Native Dahua NVR 8-camera live wall, playback timeline, and MP4 clip exporter
+Exec=smartpss-linux
+Icon=org.smartpss.SmartPSSLinux
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Utility;Network;
+StartupNotify=true

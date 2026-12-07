@@ -1,0 +1,14 @@
+[package]
+name = "nvr-media"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "GStreamer RTSP multi-stream player and live MP4 recorder for SmartPSS-Linux"
+
+[dependencies]
+gst = { version = "0.23", package = "gstreamer" }
+gst-plugin-gtk4 = { version = "0.13", features = ["wayland", "dmabuf", "gtk_v4_14"] }
+gtk = { version = "0.9", package = "gtk4", features = ["v4_14"] }
+nvr-proto = { path = "../nvr-proto" }
+thiserror = "2.0"
+tracing = "0.1"
